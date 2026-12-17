@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Картковий стіл — 36 карт</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PeerJS для зв'язку ПК <-> телефони без сервера -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <!-- Генератор QR-коду прямо в браузері -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- ЕКРАН 1: СТІЛ (ПК / ХОСТ) -->
+    <div id="host-view" class="hidden">
+        <header class="top-bar">
+            <div class="qr-box">
+                <div id="qrcode"></div>
+                <div class="room-code">Кімната: <strong id="room-id-label">...</strong></div>
+            </div>
+            <div class="header-info">
+                <h1>Картковий стіл</h1>
+                <p class="subtitle">Скануй QR-код телефоном, щоб зайти в кімнату</p>
+                <div class="controls">
+                    <button id="start-btn" class="btn">Роздати карти</button>
+                    <button id="clear-btn" class="btn btn-secondary">Прибрати стіл</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="players-row" id="players-list"></div>
+
+        <main class="table-felt">
+            <div class="deck-spot">
+                <div class="card card-back"></div>
+                <div class="deck-count"><span id="deck-count">36</span> карт</div>
+            </div>
+
+            <div class="table-center">
+                <div class="cards-row" id="table-cards"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ЕКРАН 2: ГРАВЕЦЬ (ТЕЛЕФОН) -->
+    <div id="player-view" class="hidden">
+        <div id="join-screen" class="join-screen">
+            <h2>Вхід у кімнату</h2>
+            <p class="subtitle">Кімната: <strong id="player-room-label">...</strong></p>
+            <input id="name-input" type="text" placeholder="Твоє ім'я" maxlength="16">
+            <button id="join-btn" class="btn">Увійти</button>
+            <p id="join-status" class="status-text"></p>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div class="player-header">
+                <h2 id="player-name-title">Твої карти</h2>
+                <span class="badge" id="hand-count">0 карт</span>
+            </div>
+            <div class="hand-row" id="my-hand"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
