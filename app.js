@@ -153,9 +153,10 @@ if (!isPlayer) {
         if (gamePhase === "playing" && deck.length === 0 && active.length <= 1) {
             gamePhase = "finished";
             if (active.length === 1) {
-                setBanner(`Гра завершена! Дурень: ${players[active[0]].name}`);
+                const loserName = players[active[0]].name;
+                setBanner(`🎉 Гра завершена! Вітаємо переможців! Дурень: ${loserName}`);
             } else {
-                setBanner("Гра завершена! Нічия!");
+                setBanner("🤝 Гра завершена! Нічия!");
             }
             updateTableUI();
             broadcastState();
@@ -163,6 +164,7 @@ if (!isPlayer) {
         }
         return false;
     }
+
 
     function endRound(took) {
         if (took) {
@@ -426,6 +428,8 @@ if (!isPlayer) {
                 if (deck.length === 0 && player.hand.length === 0) {
                     player.out = true;
                 }
+
+                if (checkGameOver()) return;
 
                 updateTableUI();
                 broadcastState();
