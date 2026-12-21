@@ -4,16 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Пасьянс — Косинка</title>
-    <link rel="stylesheet" href="solitaire.css?v=1">
+    <link rel="stylesheet" href="solitaire.css?v=2">
 </head>
 <body>
     <header class="sol-top">
         <a href="index.html" class="btn btn-secondary">← В меню</a>
         <h1>Пасьянс (Косинка)</h1>
-        <button id="new-game-btn" class="btn">Нова гра</button>
+        <div class="sol-controls">
+            <button id="undo-btn" class="btn btn-secondary" title="Крок назад" disabled>↩ Назад</button>
+            <button id="hint-btn" class="btn btn-secondary" title="Показати хід">💡 Підказка</button>
+            <button id="auto-btn" class="btn btn-auto hidden">⚡ Автозбір</button>
+            <button id="new-game-btn" class="btn">Нова гра</button>
+        </div>
     </header>
 
     <div id="win-banner" class="win-banner hidden">🎉 Вітаємо! Ти склала пасьянс!</div>
+    <div id="hint-banner" class="hint-banner hidden"></div>
 
     <main class="sol-board">
         <!-- Верхній ряд: колода, відкрита карта, 4 фундаменти (по мастях) -->
@@ -34,6 +40,6 @@
         <div class="tableau" id="tableau"></div>
     </main>
 
-    <script src="solitaire.js?v=1"></script>
+    <script src="solitaire.js?v=2"></script>
 </body>
 </html>
