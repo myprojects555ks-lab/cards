@@ -596,9 +596,9 @@ if (isPlayer) {
                     const handEl = document.getElementById("my-hand");
                     handEl.innerHTML = "";
                     data.hand.forEach((card) => {
-                        const el = renderCard(card, data.canPlay ? "" : "card-disabled");
+                        const el = renderCard(card, data.canPlay === false ? "card-disabled" : "");
                         el.addEventListener("click", () => {
-                            if (!data.canPlay) {
+                            if (data.canPlay === false) {
                                 showToast("Зараз не твій хід!");
                                 return;
                             }
@@ -606,6 +606,7 @@ if (isPlayer) {
                         });
                         handEl.appendChild(el);
                     });
+
 
                     // Оновлення міні-столу під картами на телефоні
                     const mobileDeck = document.getElementById("mobile-deck-count");
