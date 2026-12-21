@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дурень — Картковий стіл (36 карт)</title>
+    <link rel="stylesheet" href="durak.css?v=4">
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- ЕКРАН 1: СТІЛ (ПК / ХОСТ) -->
+    <div id="host-view" class="hidden">
+        <header class="top-bar">
+            <div class="qr-box">
+                <div id="qrcode"></div>
+                <div class="room-code">Кімната: <strong id="room-id-label">...</strong></div>
+            </div>
+            <div class="header-info">
+                <h1>Класичний Дурень</h1>
+                <p class="subtitle" id="status-banner">Очікування гравців (2–6). Скануй QR-код телефоном!</p>
+                <div class="controls">
+                    <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">← В меню</a>
+                    <button id="start-btn" class="btn">Почати гру</button>
+                    <button id="reset-btn" class="btn btn-secondary">Оновити / Нова кімната</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="players-row" id="players-list"></div>
+
+        <main class="table-felt">
+            <div class="deck-spot">
+                <div class="deck-stack">
+                    <div id="trump-card-slot" class="trump-under"></div>
+                    <div id="deck-back" class="card card-back"></div>
+                </div>
+                <div class="deck-count"><span id="deck-count">36</span> карт</div>
+                <div class="trump-label" id="trump-label"></div>
+            </div>
+
+            <div class="table-center">
+                <div class="pairs-row" id="table-cards"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ЕКРАН 2: ГРАВЕЦЬ (ТЕЛЕФОН) -->
+    <div id="player-view" class="hidden">
+        <div id="join-screen" class="join-screen">
+            <h2>Вхід у Дурень</h2>
+            <p class="subtitle">Кімната: <strong id="player-room-label">...</strong></p>
+            <input id="name-input" type="text" placeholder="Твоє ім'я" maxlength="16">
+            <button id="join-btn" class="btn">Увійти</button>
+            <p id="join-status" class="status-text"></p>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div class="player-header">
+                <div>
+                    <h2 id="player-name-title">Гравець</h2>
+                    <div class="player-role" id="player-role">Очікуємо старт...</div>
+                </div>
+                <div class="player-meta">
+                    <span class="badge" id="player-trump">Козир: —</span>
+                    <span class="badge" id="hand-count">0 карт</span>
+                </div>
+            </div>
+
+            <div id="player-actions" class="player-actions">
+                <button id="take-btn" class="btn btn-danger hidden">Беру</button>
+                <button id="bito-btn" class="btn btn-success hidden">Бита</button>
+            </div>
+
+            <div id="player-message" class="player-message hidden"></div>
+
+            <div class="hand-row" id="my-hand"></div>
+            <section class="mobile-table-panel">
+                <div class="mobile-panel-header">
+                    <h3>На столі</h3>
+                    <span class="badge" id="mobile-deck-count">Колода: 36</span>
+                </div>
+                <div class="mobile-turn-banner" id="mobile-turn-banner">Очікування початку гри...</div>
+                <div class="mobile-players-strip" id="mobile-players-strip"></div>
+                <div class="pairs-row mobile-pairs-row" id="mobile-table-cards"></div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="durak.js?v=4"></script>
+</body>
+</html>
