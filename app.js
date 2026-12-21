@@ -141,6 +141,7 @@ if (!isPlayer) {
             }
         });
 
+        // Пункт 2: офіційно виводимо гравця з гри лише наприкінці раунду
         if (deck.length === 0) {
             players.forEach((p) => {
                 if (p.hand.length === 0) p.out = true;
@@ -164,7 +165,6 @@ if (!isPlayer) {
         }
         return false;
     }
-
 
     function endRound(took) {
         if (took) {
@@ -225,14 +225,14 @@ if (!isPlayer) {
                     canPlay = false;
                 } else {
                     role = "Можеш підкинути або натиснути «Бита»";
-                    canPlay = tablePairs.length < 6 && defender && defender.hand.length > 0;
+                    canPlay = tablePairs.length < 6 && defender && defender.hand.length > 0 && p.hand.length > 0;
                     canBito = true;
                 }
             } else if (idx === defenderIdx) {
                 if (hasUnbeaten) {
                     role = "Відбивайся або тисни «Беру»";
                     canTake = true;
-                    canPlay = true;
+                    canPlay = p.hand.length > 0;
                 } else {
                     role = "Чекай наступну карту...";
                     canPlay = false;
@@ -242,7 +242,7 @@ if (!isPlayer) {
                 if (isNextAfterDefender) {
                     role = "Ти наступний — підкидати зараз не можна";
                     canPlay = false;
-                } else if (allBeaten && defender && defender.hand.length > 0 && tablePairs.length < 6) {
+                } else if (allBeaten && defender && defender.hand.length > 0 && tablePairs.length < 6 && p.hand.length > 0) {
                     role = "Можеш підкинути такий самий номінал";
                     canPlay = true;
                 } else {
@@ -413,8 +413,11 @@ if (!isPlayer) {
                         sendError(conn, `Зачекай, поки ${defender.name} поб'є карту!`);
                         return;
                     }
-                    if (tablePairs.length >= 6 || defender.hand.length === 0) {
-                        sendError(conn, "Не можна підкинути більше карт!");
+
+                    // Пункт 4: не можна підкинути більше карт, ніж є у захисника
+                    const unbeatenCount = tablePairs.filter((pair) => !pair.defend).length;
+                    if (tablePairs.length >= 6 || unbeatenCount >= defender.hand.length) {
+                        sendError(conn, "Не можна підкинути більше карт, ніж є у захисника!");
                         return;
                     }
                     if (!isEmpty && !getTableRanks().has(card.rank)) {
@@ -425,11 +428,9 @@ if (!isPlayer) {
                     tablePairs.push({ attack: card, defend: null });
                 }
 
-                if (deck.length === 0 && player.hand.length === 0) {
-                    player.out = true;
-                }
-
-                if (checkGameOver()) return;
+                // Пункт 1: out = true і checkGameOver() НЕ ставимо тут,
+                // щоб не обірвати хід посеред раунду.
+                // Вони виконаються в drawCardsForAll() -> checkGameOver() після «Бита» або «Беру».
 
                 updateTableUI();
                 broadcastState();
@@ -461,6 +462,13 @@ if (!isPlayer) {
                     gamePhase = "lobby";
                     tablePairs = [];
                     setBanner("Недостатньо гравців. Очікуємо нових...");
+                } else if (players.length >= 2 && gamePhase === "playing") {
+                    // Пункт 3: безпечний зсув індексів при виході гравця
+                    if (idx < attackerIdx) attackerIdx--;
+                    if (idx < defenderIdx) defenderIdx--;
+                    attackerIdx = attackerIdx % players.length;
+                    defenderIdx = defenderIdx % players.length;
+                    if (attackerIdx === defenderIdx) defenderIdx = nextActiveIndex(attackerIdx);
                 }
                 updateTableUI();
                 broadcastState();
@@ -603,13 +611,11 @@ if (isPlayer) {
                         const isDisabled = data.canPlay === false;
                         const el = renderCard(card, isDisabled ? "card-disabled" : "");
                         el.addEventListener("click", () => {
-                            if (isDisabled) return; // просто ігноруємо клік, без зайвого червоного банера
+                            if (isDisabled) return;
                             conn.send({ type: "play_card", cardId: card.id });
                         });
                         handEl.appendChild(el);
                     });
-
-
 
                     // Оновлення міні-столу під картами на телефоні
                     const mobileDeck = document.getElementById("mobile-deck-count");
