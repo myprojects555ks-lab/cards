@@ -85,11 +85,12 @@ if (!isPlayer) {
     let attackerIdx = 0;
     let defenderIdx = 1;
     let gamePhase = "lobby"; // "lobby" | "playing" | "finished"
-    let defenderTook = false;
+    let currentBannerText = "Очікування гравців (2–6). Скануй QR-код телефоном!";
 
     const statusBanner = document.getElementById("status-banner");
 
     function setBanner(text) {
+        currentBannerText = text;
         statusBanner.textContent = text;
     }
 
@@ -124,7 +125,6 @@ if (!isPlayer) {
     }
 
     function drawCardsForAll() {
-        // Спершу добирає атакувальник, потім інші по колу, останнім — захисник
         const order = [];
         if (players[attackerIdx] && !players[attackerIdx].out) order.push(attackerIdx);
         players.forEach((_, idx) => {
@@ -141,7 +141,6 @@ if (!isPlayer) {
             }
         });
 
-        // Перевіряємо, хто вийшов із гри (коли колода пуста і 0 карт)
         if (deck.length === 0) {
             players.forEach((p) => {
                 if (p.hand.length === 0) p.out = true;
@@ -158,6 +157,7 @@ if (!isPlayer) {
             } else {
                 setBanner("Гра завершена! Нічия!");
             }
+            updateTableUI();
             broadcastState();
             return true;
         }
@@ -173,12 +173,10 @@ if (!isPlayer) {
             });
         }
         tablePairs = [];
-        defenderTook = false;
 
         drawCardsForAll();
         if (checkGameOver()) return;
 
-        // Якщо захисник взяв — він пропускає хід
         const baseIdx = took ? defenderIdx : attackerIdx;
         attackerIdx = nextActiveIndex(baseIdx);
         defenderIdx = nextActiveIndex(attackerIdx);
@@ -191,6 +189,16 @@ if (!isPlayer) {
     function broadcastState() {
         const hasUnbeaten = tablePairs.some((p) => !p.defend);
         const allBeaten = tablePairs.length > 0 && !hasUnbeaten;
+        const defender = players[defenderIdx];
+        const activeCount = activeIndices().length;
+
+        const playersSummary = players.map((p, idx) => ({
+            name: p.name,
+            count: p.hand.length,
+            out: p.out,
+            isAttacker: gamePhase === "playing" && !p.out && idx === attackerIdx,
+            isDefender: gamePhase === "playing" && !p.out && idx === defenderIdx
+        }));
 
         players.forEach((p, idx) => {
             if (!p.conn || !p.conn.open) return;
@@ -198,6 +206,7 @@ if (!isPlayer) {
             let role = "Глядач / очікує";
             let canTake = false;
             let canBito = false;
+            let canPlay = false;
 
             if (gamePhase === "lobby") {
                 role = "В очікуванні старту...";
@@ -206,13 +215,38 @@ if (!isPlayer) {
             } else if (p.out) {
                 role = "Ти вже вийшов із гри!";
             } else if (idx === attackerIdx) {
-                role = "Твій хід (Атака)";
-                if (allBeaten) canBito = true;
+                if (tablePairs.length === 0) {
+                    role = "Твій хід — атакуй!";
+                    canPlay = true;
+                } else if (hasUnbeaten) {
+                    role = `Чекай, поки ${defender.name} поб'є`;
+                    canPlay = false;
+                } else {
+                    role = "Можеш підкинути або натиснути «Бита»";
+                    canPlay = tablePairs.length < 6 && defender && defender.hand.length > 0;
+                    canBito = true;
+                }
             } else if (idx === defenderIdx) {
-                role = hasUnbeaten ? "Відбивайся!" : "Чекай підкидання...";
-                if (hasUnbeaten) canTake = true;
+                if (hasUnbeaten) {
+                    role = "Відбивайся або тисни «Беру»";
+                    canTake = true;
+                    canPlay = true;
+                } else {
+                    role = "Чекай наступну карту...";
+                    canPlay = false;
+                }
             } else {
-                role = tablePairs.length > 0 ? "Можеш підкинути!" : "Чекай свого ходу";
+                const isNextAfterDefender = activeCount > 2 && idx === nextActiveIndex(defenderIdx);
+                if (isNextAfterDefender) {
+                    role = "Ти наступний — підкидати зараз не можна";
+                    canPlay = false;
+                } else if (allBeaten && defender && defender.hand.length > 0 && tablePairs.length < 6) {
+                    role = "Можеш підкинути такий самий номінал";
+                    canPlay = true;
+                } else {
+                    role = `Не твій хід (атакує ${players[attackerIdx].name})`;
+                    canPlay = false;
+                }
             }
 
             p.conn.send({
@@ -222,7 +256,12 @@ if (!isPlayer) {
                 role,
                 canTake,
                 canBito,
-                gamePhase
+                canPlay,
+                gamePhase,
+                deckCount: deck.length,
+                bannerText: currentBannerText,
+                playersSummary,
+                tablePairs
             });
         });
     }
@@ -332,13 +371,16 @@ if (!isPlayer) {
                 const pIdx = players.findIndex((p) => p.id === conn.peer);
                 if (pIdx === -1) return;
                 const player = players[pIdx];
+                if (player.out) return;
+
                 const cardIdx = player.hand.findIndex((c) => c.id === data.cardId);
                 if (cardIdx === -1) return;
                 const card = player.hand[cardIdx];
 
                 const defender = players[defenderIdx];
+                const hasUnbeaten = tablePairs.some((pair) => !pair.defend);
 
-                // Якщо це ЗАХИСНИК
+                // ЗАХИСНИК
                 if (pIdx === defenderIdx) {
                     const targetPair = tablePairs.find((pair) => !pair.defend);
                     if (!targetPair) {
@@ -352,14 +394,24 @@ if (!isPlayer) {
                     player.hand.splice(cardIdx, 1);
                     targetPair.defend = card;
                 } else {
-                    // Атака або підкидання
+                    // АТАКА АБО ПІДКИДАННЯ
                     const isEmpty = tablePairs.length === 0;
+                    const activeCount = activeIndices().length;
+                    const isNextAfterDefender = activeCount > 2 && pIdx === nextActiveIndex(defenderIdx);
+
                     if (isEmpty && pIdx !== attackerIdx) {
-                        sendError(conn, "Зараз хід іншого гравця!");
+                        sendError(conn, `Зараз ходить ${players[attackerIdx].name}!`);
                         return;
                     }
-                    const unbeatenCount = tablePairs.filter((pair) => !pair.defend).length;
-                    if (tablePairs.length >= 6 || unbeatenCount >= defender.hand.length) {
+                    if (!isEmpty && isNextAfterDefender) {
+                        sendError(conn, "Ти йдеш наступним — підкидати зараз не можна!");
+                        return;
+                    }
+                    if (hasUnbeaten) {
+                        sendError(conn, `Зачекай, поки ${defender.name} поб'є карту!`);
+                        return;
+                    }
+                    if (tablePairs.length >= 6 || defender.hand.length === 0) {
                         sendError(conn, "Не можна підкинути більше карт!");
                         return;
                     }
@@ -371,7 +423,6 @@ if (!isPlayer) {
                     tablePairs.push({ attack: card, defend: null });
                 }
 
-                // Якщо у когось закінчились карти при порожній колоді
                 if (deck.length === 0 && player.hand.length === 0) {
                     player.out = true;
                 }
@@ -425,18 +476,15 @@ if (!isPlayer) {
             p.out = false;
         });
 
-        // Нижня карта колоди — козир
         trumpCard = deck[0];
         trumpSuit = trumpCard.suit;
 
-        // Роздача по 6 карт
         for (let i = 0; i < 6; i++) {
             players.forEach((p) => {
                 if (deck.length > 0) p.hand.push(deck.pop());
             });
         }
 
-        // Визначаємо, у кого найменший козир — той ходить першим
         let minVal = 999;
         attackerIdx = 0;
         players.forEach((p, idx) => {
@@ -455,7 +503,6 @@ if (!isPlayer) {
         broadcastState();
     });
 
-    // Кнопка "Оновити / Нова кімната" — викидає всіх, збирає карти, робить нову кімнату
     document.getElementById("reset-btn").addEventListener("click", () => {
         players.forEach((p) => {
             if (p.conn && p.conn.open) {
@@ -549,12 +596,53 @@ if (isPlayer) {
                     const handEl = document.getElementById("my-hand");
                     handEl.innerHTML = "";
                     data.hand.forEach((card) => {
-                        const el = renderCard(card);
+                        const el = renderCard(card, data.canPlay ? "" : "card-disabled");
                         el.addEventListener("click", () => {
+                            if (!data.canPlay) {
+                                showToast("Зараз не твій хід!");
+                                return;
+                            }
                             conn.send({ type: "play_card", cardId: card.id });
                         });
                         handEl.appendChild(el);
                     });
+
+                    // Оновлення міні-столу під картами на телефоні
+                    const mobileDeck = document.getElementById("mobile-deck-count");
+                    if (mobileDeck) {
+                        mobileDeck.textContent = `Колода: ${data.deckCount ?? 36}`;
+                        document.getElementById("mobile-turn-banner").textContent = data.bannerText || "";
+
+                        const stripEl = document.getElementById("mobile-players-strip");
+                        stripEl.innerHTML = "";
+                        (data.playersSummary || []).forEach((pl) => {
+                            const pill = document.createElement("div");
+                            pill.className = "mobile-player-pill";
+                            if (pl.isAttacker) pill.classList.add("is-attacker");
+                            if (pl.isDefender) pill.classList.add("is-defender");
+                            if (pl.out) pill.classList.add("is-out");
+
+                            let roleIcon = "";
+                            if (pl.isAttacker) roleIcon = " ⚔️";
+                            else if (pl.isDefender) roleIcon = " 🛡️";
+                            else if (pl.out) roleIcon = " ✅";
+
+                            pill.textContent = `${pl.name}: ${pl.count}${roleIcon}`;
+                            stripEl.appendChild(pill);
+                        });
+
+                        const mobileTableEl = document.getElementById("mobile-table-cards");
+                        mobileTableEl.innerHTML = "";
+                        (data.tablePairs || []).forEach((pair) => {
+                            const pairWrap = document.createElement("div");
+                            pairWrap.className = "card-pair mobile-card-pair";
+                            pairWrap.appendChild(renderCard(pair.attack, "attack-card mini-table-card"));
+                            if (pair.defend) {
+                                pairWrap.appendChild(renderCard(pair.defend, "defend-card mini-table-card"));
+                            }
+                            mobileTableEl.appendChild(pairWrap);
+                        });
+                    }
                 }
             });
 
