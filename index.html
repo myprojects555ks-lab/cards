@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Дурень — Картковий стіл (36 карт)</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -75,9 +75,19 @@
             <div id="player-message" class="player-message hidden"></div>
 
             <div class="hand-row" id="my-hand"></div>
+            <section class="mobile-table-panel">
+                <div class="mobile-panel-header">
+                    <h3>На столі</h3>
+                    <span class="badge" id="mobile-deck-count">Колода: 36</span>
+                </div>
+                <div class="mobile-turn-banner" id="mobile-turn-banner">Очікування початку гри...</div>
+                <div class="mobile-players-strip" id="mobile-players-strip"></div>
+                <div class="pairs-row mobile-pairs-row" id="mobile-table-cards"></div>
+            </section>
+
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>

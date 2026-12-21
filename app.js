@@ -596,16 +596,15 @@ if (isPlayer) {
                     const handEl = document.getElementById("my-hand");
                     handEl.innerHTML = "";
                     data.hand.forEach((card) => {
-                        const el = renderCard(card, data.canPlay === false ? "card-disabled" : "");
+                        const isDisabled = data.canPlay === false;
+                        const el = renderCard(card, isDisabled ? "card-disabled" : "");
                         el.addEventListener("click", () => {
-                            if (data.canPlay === false) {
-                                showToast("Зараз не твій хід!");
-                                return;
-                            }
+                            if (isDisabled) return; // просто ігноруємо клік, без зайвого червоного банера
                             conn.send({ type: "play_card", cardId: card.id });
                         });
                         handEl.appendChild(el);
                     });
+
 
 
                     // Оновлення міні-столу під картами на телефоні

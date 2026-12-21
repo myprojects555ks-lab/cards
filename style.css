@@ -353,3 +353,109 @@ body {
     font-weight: 600;
     margin-bottom: 10px;
 }
+/* Приглушення карт, коли зараз не твоя черга */
+.card.card-disabled {
+    opacity: 0.55;
+    filter: grayscale(25%);
+    cursor: not-allowed;
+}
+
+.card.card-disabled:hover {
+    transform: none;
+}
+
+/* Міні-стіл під картами на телефоні */
+.mobile-table-panel {
+    margin-top: 22px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mobile-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.mobile-panel-header h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.mobile-turn-banner {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.mobile-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mobile-player-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mobile-player-pill.is-attacker {
+    border-color: #facc15;
+    color: #fef08a;
+}
+
+.mobile-player-pill.is-defender {
+    border-color: #ef4444;
+    color: #fecaca;
+}
+
+.mobile-player-pill.is-out {
+    opacity: 0.55;
+}
+
+.mobile-pairs-row {
+    gap: 16px;
+    min-height: 90px;
+    align-items: center;
+}
+
+.mobile-card-pair {
+    width: 66px;
+    height: 94px;
+}
+
+.mini-table-card {
+    width: 54px;
+    height: 78px;
+    border-radius: 8px;
+    cursor: default;
+}
+
+.mini-table-card:hover {
+    transform: none;
+}
+
+.mini-table-card .rank {
+    font-size: 11px;
+}
+
+.mini-table-card .suit-small {
+    font-size: 10px;
+}
+
+.mini-table-card .suit-center {
+    font-size: 22px;
+}
+
+.mobile-card-pair .defend-card {
+    top: 12px;
+    left: 12px;
+}
