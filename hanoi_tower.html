@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ханойська вежа</title>
+    <link rel="stylesheet" href="hanoi.css?v=1">
+</head>
+<body>
+    <header class="h-top">
+        <a href="index.html" class="btn btn-secondary">← В меню</a>
+        <h1>Ханойська вежа</h1>
+        <div class="h-controls">
+            <select id="disk-select" class="disk-select" title="Кількість дисків">
+                <option value="3">3 диски</option>
+                <option value="4" selected>4 диски</option>
+                <option value="5">5 дисків</option>
+                <option value="6">6 дисків</option>
+            </select>
+            <button id="new-game-btn" class="btn">Нова гра</button>
+        </div>
+    </header>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <span>Ходів</span>
+            <strong id="moves">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>Мінімум</span>
+            <strong id="min-moves">15</strong>
+        </div>
+    </div>
+
+    <p class="hint-text">Перенеси всю вежу на правий стержень. Більший диск не можна класти на менший.</p>
+
+    <div id="win-banner" class="win-banner hidden"></div>
+
+    <main class="board-wrap">
+        <div class="wooden-stage">
+            <div class="peg-container" data-peg="0">
+                <div class="peg-rod"></div>
+                <div class="disks-stack" id="peg-0"></div>
+            </div>
+            <div class="peg-container" data-peg="1">
+                <div class="peg-rod"></div>
+                <div class="disks-stack" id="peg-1"></div>
+            </div>
+            <div class="peg-container" data-peg="2">
+                <div class="peg-rod"></div>
+                <div class="disks-stack" id="peg-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="hanoi.js?v=1"></script>
+</body>
+</html>
