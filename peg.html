@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Солітер з кульками</title>
+    <link rel="stylesheet" href="peg.css?v=1">
+</head>
+<body>
+    <header class="peg-top">
+        <a href="index.html" class="btn btn-secondary">← В меню</a>
+        <h1>Солітер з кульками</h1>
+        <div class="peg-controls">
+            <button id="undo-btn" class="btn btn-secondary" disabled>↩ Назад</button>
+            <button id="new-game-btn" class="btn">Нова гра</button>
+        </div>
+    </header>
+
+    <div class="peg-stats">
+        Залишилось кульок: <strong id="peg-count">32</strong>
+    </div>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <main class="board-wrap">
+        <div class="wooden-board">
+            <div id="peg-grid" class="peg-grid"></div>
+        </div>
+    </main>
+
+    <script src="peg.js?v=1"></script>
+</body>
+</html>
