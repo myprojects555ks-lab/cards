@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знайди пару — Меморі</title>
+    <link rel="stylesheet" href="memory.css?v=1">
+</head>
+<body>
+    <header class="m-top">
+        <a href="index.html" class="btn btn-secondary">← В меню</a>
+        <h1>Знайди пару</h1>
+        <div class="m-controls">
+            <select id="level-select" class="level-select" title="Розмір поля">
+                <option value="8">4×4 (8 пар)</option>
+                <option value="10">4×5 (10 пар)</option>
+            </select>
+            <button id="new-game-btn" class="btn">Нова гра</button>
+        </div>
+    </header>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <span>Ходів</span>
+            <strong id="moves">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>Знайдено</span>
+            <strong id="pairs">0 / 8</strong>
+        </div>
+        <div class="stat-box">
+            <span>Час</span>
+            <strong id="timer">00:00</strong>
+        </div>
+    </div>
+
+    <div id="win-banner" class="win-banner hidden"></div>
+
+    <main class="board-wrap">
+        <div id="memory-grid" class="memory-grid"></div>
+    </main>
+
+    <script src="memory.js?v=1"></script>
+</body>
+</html>
