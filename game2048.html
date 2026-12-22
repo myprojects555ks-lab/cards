@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048</title>
+    <link rel="stylesheet" href="game2048.css?v=1">
+</head>
+<body>
+    <header class="g-top">
+        <a href="index.html" class="btn btn-secondary">← В меню</a>
+        <h1>2048</h1>
+        <button id="new-game-btn" class="btn">Нова гра</button>
+    </header>
+
+    <div class="scores-row">
+        <div class="score-box">
+            <span>Рахунок</span>
+            <strong id="score">0</strong>
+        </div>
+        <div class="score-box">
+            <span>Рекорд</span>
+            <strong id="best-score">0</strong>
+        </div>
+    </div>
+
+    <p class="hint-text">Керуй стрілками на клавіатурі або свайпами на телефоні</p>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <main class="board-wrap">
+        <div id="grid" class="grid"></div>
+    </main>
+
+    <script src="game2048.js?v=1"></script>
+</body>
+</html>
