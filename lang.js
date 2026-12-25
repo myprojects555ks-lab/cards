@@ -54,7 +54,15 @@ const TRANSLATIONS = {
         durakWaiting: "Очікування гравців (2–6). Скануй QR-код телефоном!",
         durakCardsWord: "карт",
         durakNamePlaceholder: "Твоє ім'я",
-        durakDeckLabel: "Колода:"
+        durakDeckLabel: "Колода:",
+        
+        memWin: "🎉 Вітаємо! Усі пари знайдено за {moves} ходів і {time}!",
+        hanoiWinPerfect: "🎉 Ідеальна перемога! Вежу зібрано за мінімальні {moves} ходів!",
+        hanoiWin: "🎉 Вітаємо! Вежу перенесено за {moves} ходів (мінімум: {min}).",
+        g2048Win: "🎉 Вітаємо! Зібрано 2048! Можна продовжити гру далі.",
+        g2048Over: "Ходів більше немає! Спробуйте «Нова гра».",
+        solWin: "🎉 Вітаємо! Пасьянс складено!"
+
     },
     ru: {
         menuTitle: "Карточный клуб",
@@ -108,7 +116,13 @@ const TRANSLATIONS = {
         durakWaiting: "Ожидание игроков (2–6). Сканируй QR-код телефоном!",
         durakCardsWord: "карт",
         durakNamePlaceholder: "Твоё имя",
-        durakDeckLabel: "Колода:"
+        durakDeckLabel: "Колода:",
+        memWin: "🎉 Поздравляем! Все пары найдены за {moves} ходов и {time}!",
+        hanoiWinPerfect: "🎉 Идеальная победа! Башня собрана за минимальные {moves} ходов!",
+        hanoiWin: "🎉 Поздравляем! Башня перенесена за {moves} ходов (минимум: {min}).",
+        g2048Win: "🎉 Поздравляем! Собрано 2048! Можно продолжить игру дальше.",
+        g2048Over: "Ходов больше нет! Попробуйте «Новая игра».",
+        solWin: "🎉 Поздравляем! Пасьянс сложен!"
     },
     en: {
         menuTitle: "Card Club",
@@ -162,7 +176,15 @@ const TRANSLATIONS = {
         durakWaiting: "Waiting for players (2–6). Scan the QR code with your phone!",
         durakCardsWord: "cards",
         durakNamePlaceholder: "Your name",
-        durakDeckLabel: "Deck:"
+        durakDeckLabel: "Deck:",
+        
+        memWin: "🎉 Congratulations! All pairs matched in {moves} moves and {time}!",
+        hanoiWinPerfect: "🎉 Perfect victory! Tower solved in the minimum {moves} moves!",
+        hanoiWin: "🎉 Congratulations! Tower moved in {moves} moves (minimum: {min}).",
+        g2048Win: "🎉 Congratulations! You reached 2048! You can keep playing.",
+        g2048Over: "No more moves! Try New Game.",
+        solWin: "🎉 Congratulations! Solitaire solved!",
+
     }
 };
 

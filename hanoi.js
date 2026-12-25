@@ -60,13 +60,18 @@ function checkWin() {
         const min = Math.pow(2, diskCount) - 1;
         const banner = document.getElementById("win-banner");
         if (moves === min) {
-            banner.textContent = `🎉 Ідеальна перемога! Ти зібрала вежу за мінімальні ${moves} ходів!`;
+            banner.textContent = typeof t === "function"
+                ? t("hanoiWinPerfect").replace("{moves}", moves)
+                : `🎉 Ідеальна перемога! Вежу зібрано за мінімальні ${moves} ходів!`;
         } else {
-            banner.textContent = `🎉 Вітаємо! Вежу перенесено за ${moves} ходів (мінімум: ${min}).`;
+            banner.textContent = typeof t === "function"
+                ? t("hanoiWin").replace("{moves}", moves).replace("{min}", min)
+                : `🎉 Вітаємо! Вежу перенесено за ${moves} ходів (мінімум: ${min}).`;
         }
         banner.classList.remove("hidden");
     }
 }
+
 
 function render() {
     document.querySelectorAll(".peg-container").forEach((el, idx) => {

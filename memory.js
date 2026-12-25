@@ -122,9 +122,13 @@ function checkMatch() {
         if (matchedPairs === totalPairs) {
             stopTimer();
             const banner = document.getElementById("win-banner");
-            banner.textContent = `🎉 Вітаємо! Усі пари знайдено за ${moves} ходів і ${formatTime(seconds)}!`;
+            const msg = typeof t === "function"
+                ? t("memWin").replace("{moves}", moves).replace("{time}", formatTime(seconds))
+                : `🎉 Вітаємо! Усі пари знайдено за ${moves} ходів і ${formatTime(seconds)}!`;
+            banner.textContent = msg;
             banner.classList.remove("hidden");
         }
+
     } else {
         lockBoard = true;
         setTimeout(() => {

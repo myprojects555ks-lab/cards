@@ -98,12 +98,17 @@ function checkStatus() {
     if (has2048 && !wonShown) {
         wonShown = true;
         banner.className = "status-banner";
-        banner.textContent = "🎉 Вітаємо! Ти зібрала 2048! Можна продовжити гру далі.";
+        banner.textContent = typeof t === "function"
+            ? t("g2048Win")
+            : "🎉 Вітаємо! Зібрано 2048! Можна продовжити гру далі.";
     } else if (!canMove()) {
         banner.className = "status-banner over";
-        banner.textContent = "Ходів більше немає! Спробуй «Нова гра».";
+        banner.textContent = typeof t === "function"
+            ? t("g2048Over")
+            : "Ходів більше немає! Спробуйте «Нова гра».";
     }
 }
+
 
 function render() {
     document.getElementById("score").textContent = score;
