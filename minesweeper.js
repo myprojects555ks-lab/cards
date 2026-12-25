@@ -4,6 +4,8 @@ const LEVELS = {
     hard: { size: 16, mines: 40 }
 };
 
+const MAX_LIVES = 3;
+
 let size = 9;
 let totalMines = 10;
 let grid = [];
@@ -11,6 +13,8 @@ let firstClick = true;
 let gameOver = false;
 let flagMode = false;
 let flagsUsed = 0;
+let minesHit = 0;
+let lives = MAX_LIVES;
 let revealedCount = 0;
 let seconds = 0;
 let timerInterval = null;
@@ -19,6 +23,17 @@ function formatTime(sec) {
     const m = String(Math.floor(sec / 60)).padStart(2, "0");
     const s = String(sec % 60).padStart(2, "0");
     return `${m}:${s}`;
+}
+
+function updateLivesUI() {
+    const el = document.getElementById("lives");
+    if (el) {
+        el.textContent = "❤️".repeat(lives) + "🤍".repeat(MAX_LIVES - lives);
+    }
+}
+
+function updateMinesLeftUI() {
+    document.getElementById("mines-left").textContent = totalMines - flagsUsed - minesHit;
 }
 
 function startTimer() {
@@ -43,10 +58,13 @@ function initGame() {
     firstClick = true;
     gameOver = false;
     flagsUsed = 0;
+    minesHit = 0;
+    lives = MAX_LIVES;
     revealedCount = 0;
     seconds = 0;
 
-    document.getElementById("mines-left").textContent = totalMines;
+    updateMinesLeftUI();
+    updateLivesUI();
     document.getElementById("timer").textContent = "00:00";
 
     const banner = document.getElementById("status-banner");
@@ -137,7 +155,7 @@ function toggleFlag(r, c) {
     cell.flagged = !cell.flagged;
     flagsUsed += cell.flagged ? 1 : -1;
     cell.el.textContent = cell.flagged ? "🚩" : "";
-    document.getElementById("mines-left").textContent = totalMines - flagsUsed;
+    updateMinesLeftUI();
 }
 
 function revealCell(r, c) {
@@ -152,12 +170,25 @@ function revealCell(r, c) {
     }
 
     if (cell.mine) {
-        gameOver = true;
-        stopTimer();
-        revealAllMines();
+        cell.revealed = true;
+        cell.el.classList.add("revealed", "mine");
+        cell.el.textContent = "💣";
+        minesHit++;
+        lives--;
+        updateLivesUI();
+        updateMinesLeftUI();
+
         const banner = document.getElementById("status-banner");
-        banner.className = "status-banner lose";
-        banner.textContent = "💥 Натрапила на міну! Спробуй ще раз.";
+        if (lives <= 0) {
+            gameOver = true;
+            stopTimer();
+            revealAllMines();
+            banner.className = "status-banner lose";
+            banner.textContent = "💥 Game Over! Ти відкрила 3 міни. Спробуй ще раз.";
+        } else {
+            banner.className = "status-banner lose";
+            banner.textContent = `💥 Ой, міна! Залишилось життів: ${lives}`;
+        }
         return;
     }
 
