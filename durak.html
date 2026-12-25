@@ -15,11 +15,11 @@
         <header class="top-bar">
             <div class="qr-box">
                 <div id="qrcode"></div>
-                <div class="room-code">Кімната: <strong id="room-id-label">...</strong></div>
+                <div class="room-code"><span data-i18n="durakRoom">Кімната:</span> <strong id="room-id-label">...</strong></div>
             </div>
             <div class="header-info">
                 <h1 data-i18n="durakTitle">Класичний Дурень</h1>
-                <p class="subtitle" id="status-banner">Очікування гравців (2–6). Скануй QR-код телефоном!</p>
+                <p class="subtitle" id="status-banner" data-i18n="durakWaiting">Очікування гравців (2–6). Скануй QR-код телефоном!</p>
                 <div class="controls">
                     <a href="index.html" class="btn btn-secondary" style="text-decoration:none;" data-i18n="backToMenu">← В меню</a>
                     <button id="start-btn" class="btn" data-i18n="durakStart">Почати гру</button>
@@ -36,7 +36,7 @@
                     <div id="trump-card-slot" class="trump-under"></div>
                     <div id="deck-back" class="card card-back"></div>
                 </div>
-                <div class="deck-count"><span id="deck-count">36</span> карт</div>
+                <div class="deck-count"><span id="deck-count">36</span> <span data-i18n="durakCardsWord">карт</span></div>
                 <div class="trump-label" id="trump-label"></div>
             </div>
 
@@ -50,8 +50,8 @@
     <div id="player-view" class="hidden">
         <div id="join-screen" class="join-screen">
             <h2 data-i18n="durakJoinTitle">Вхід у Дурень</h2>
-            <p class="subtitle">Кімната: <strong id="player-room-label">...</strong></p>
-            <input id="name-input" type="text" placeholder="Твоє ім'я" maxlength="16">
+            <p class="subtitle"><span data-i18n="durakRoom">Кімната:</span> <strong id="player-room-label">...</strong></p>
+            <input id="name-input" type="text" placeholder="Твоє ім'я" data-i18n-placeholder="durakNamePlaceholder" maxlength="16">
             <button id="join-btn" class="btn" data-i18n="durakJoinBtn">Увійти</button>
             <p id="join-status" class="status-text"></p>
         </div>
