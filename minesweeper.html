@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сапер</title>
+    <link rel="stylesheet" href="minesweeper.css?v=1">
+</head>
+<body>
+    <header class="ms-top">
+        <a href="index.html" class="btn btn-secondary" data-i18n="backToMenu">← В меню</a>
+        <h1 data-i18n="msTitle">Сапер</h1>
+        <div class="ms-controls">
+            <select id="level-select" class="level-select" title="Складність">
+                <option value="easy">9×9 (10)</option>
+                <option value="medium">12×12 (22)</option>
+                <option value="hard">16×16 (40)</option>
+            </select>
+            <button id="new-game-btn" class="btn" data-i18n="newGame">Нова гра</button>
+        </div>
+    </header>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <span data-i18n="msMines">Міни</span>
+            <strong id="mines-left">10</strong>
+        </div>
+        <div class="stat-box">
+            <span data-i18n="time">Час</span>
+            <strong id="timer">00:00</strong>
+        </div>
+        <button id="mode-btn" class="mode-btn" data-i18n="msDig" title="Режим натискання">⛏️ Копати</button>
+    </div>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <main class="board-wrap">
+        <div id="ms-grid" class="ms-grid"></div>
+    </main>
+
+    <p class="hint-text" data-i18n="msHint">На ПК: лівий клік — відкрити, правий — прапорець. На телефоні користуйся перемикачем режиму.</p>
+
+    <script src="lang.js?v=1"></script>
+    <script src="minesweeper.js?v=1"></script>
+</body>
+</html>
