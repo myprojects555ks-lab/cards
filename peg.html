@@ -8,16 +8,16 @@
 </head>
 <body>
     <header class="peg-top">
-        <a href="index.html" class="btn btn-secondary">← В меню</a>
-        <h1>Солітер з кульками</h1>
+        <a href="index.html" class="btn btn-secondary" data-i18n="backToMenu">← В меню</a>
+        <h1 data-i18n="pegTitle">Солітер з кульками</h1>
         <div class="peg-controls">
-            <button id="undo-btn" class="btn btn-secondary" disabled>↩ Назад</button>
-            <button id="new-game-btn" class="btn">Нова гра</button>
+            <button id="undo-btn" class="btn btn-secondary" data-i18n="undo" disabled>↩ Назад</button>
+            <button id="new-game-btn" class="btn" data-i18n="newGame">Нова гра</button>
         </div>
     </header>
 
     <div class="peg-stats">
-        Залишилось кульок: <strong id="peg-count">32</strong>
+        <span data-i18n="pegLeft">Залишилось кульок:</span> <strong id="peg-count">32</strong>
     </div>
 
     <div id="status-banner" class="status-banner hidden"></div>
@@ -28,6 +28,7 @@
         </div>
     </main>
 
+    <script src="lang.js?v=1"></script>
     <script src="peg.js?v=1"></script>
 </body>
 </html>

@@ -8,28 +8,28 @@
 </head>
 <body>
     <header class="m-top">
-        <a href="index.html" class="btn btn-secondary">← В меню</a>
-        <h1>Знайди пару</h1>
+        <a href="index.html" class="btn btn-secondary" data-i18n="backToMenu">← В меню</a>
+        <h1 data-i18n="memTitle">Знайди пару</h1>
         <div class="m-controls">
             <select id="level-select" class="level-select" title="Розмір поля">
-                <option value="8">4×4 (8 пар)</option>
-                <option value="10">4×5 (10 пар)</option>
+                <option value="8">4×4 (8)</option>
+                <option value="10">4×5 (10)</option>
             </select>
-            <button id="new-game-btn" class="btn">Нова гра</button>
+            <button id="new-game-btn" class="btn" data-i18n="newGame">Нова гра</button>
         </div>
     </header>
 
     <div class="stats-row">
         <div class="stat-box">
-            <span>Ходів</span>
+            <span data-i18n="moves">Ходів</span>
             <strong id="moves">0</strong>
         </div>
         <div class="stat-box">
-            <span>Знайдено</span>
+            <span data-i18n="memFound">Знайдено</span>
             <strong id="pairs">0 / 8</strong>
         </div>
         <div class="stat-box">
-            <span>Час</span>
+            <span data-i18n="time">Час</span>
             <strong id="timer">00:00</strong>
         </div>
     </div>
@@ -40,6 +40,7 @@
         <div id="memory-grid" class="memory-grid"></div>
     </main>
 
+    <script src="lang.js?v=1"></script>
     <script src="memory.js?v=1"></script>
 </body>
 </html>

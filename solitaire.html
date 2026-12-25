@@ -8,13 +8,13 @@
 </head>
 <body>
     <header class="sol-top">
-        <a href="index.html" class="btn btn-secondary">← В меню</a>
-        <h1>Пасьянс (Косинка)</h1>
+        <a href="index.html" class="btn btn-secondary" data-i18n="backToMenu">← В меню</a>
+        <h1 data-i18n="solTitle">Пасьянс (Косинка)</h1>
         <div class="sol-controls">
-            <button id="undo-btn" class="btn btn-secondary" title="Крок назад" disabled>↩ Назад</button>
-            <button id="hint-btn" class="btn btn-secondary" title="Показати хід">💡 Підказка</button>
-            <button id="auto-btn" class="btn btn-auto hidden">⚡ Автозбір</button>
-            <button id="new-game-btn" class="btn">Нова гра</button>
+            <button id="undo-btn" class="btn btn-secondary" title="Крок назад" data-i18n="undo" disabled>↩ Назад</button>
+            <button id="hint-btn" class="btn btn-secondary" title="Показати хід" data-i18n="hint">💡 Підказка</button>
+            <button id="auto-btn" class="btn btn-auto hidden" data-i18n="autoComplete">⚡ Автозбір</button>
+            <button id="new-game-btn" class="btn" data-i18n="newGame">Нова гра</button>
         </div>
     </header>
 
@@ -40,6 +40,7 @@
         <div class="tableau" id="tableau"></div>
     </main>
 
+    <script src="lang.js?v=1"></script>
     <script src="solitaire.js?v=2"></script>
 </body>
 </html>

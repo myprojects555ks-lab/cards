@@ -18,12 +18,12 @@
                 <div class="room-code">Кімната: <strong id="room-id-label">...</strong></div>
             </div>
             <div class="header-info">
-                <h1>Класичний Дурень</h1>
+                <h1 data-i18n="durakTitle">Класичний Дурень</h1>
                 <p class="subtitle" id="status-banner">Очікування гравців (2–6). Скануй QR-код телефоном!</p>
                 <div class="controls">
-                    <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">← В меню</a>
-                    <button id="start-btn" class="btn">Почати гру</button>
-                    <button id="reset-btn" class="btn btn-secondary">Оновити / Нова кімната</button>
+                    <a href="index.html" class="btn btn-secondary" style="text-decoration:none;" data-i18n="backToMenu">← В меню</a>
+                    <button id="start-btn" class="btn" data-i18n="durakStart">Почати гру</button>
+                    <button id="reset-btn" class="btn btn-secondary" data-i18n="durakReset">Оновити / Нова кімната</button>
                 </div>
             </div>
         </header>
@@ -49,10 +49,10 @@
     <!-- ЕКРАН 2: ГРАВЕЦЬ (ТЕЛЕФОН) -->
     <div id="player-view" class="hidden">
         <div id="join-screen" class="join-screen">
-            <h2>Вхід у Дурень</h2>
+            <h2 data-i18n="durakJoinTitle">Вхід у Дурень</h2>
             <p class="subtitle">Кімната: <strong id="player-room-label">...</strong></p>
             <input id="name-input" type="text" placeholder="Твоє ім'я" maxlength="16">
-            <button id="join-btn" class="btn">Увійти</button>
+            <button id="join-btn" class="btn" data-i18n="durakJoinBtn">Увійти</button>
             <p id="join-status" class="status-text"></p>
         </div>
 
@@ -69,8 +69,8 @@
             </div>
 
             <div id="player-actions" class="player-actions">
-                <button id="take-btn" class="btn btn-danger hidden">Беру</button>
-                <button id="bito-btn" class="btn btn-success hidden">Бита</button>
+                <button id="take-btn" class="btn btn-danger hidden" data-i18n="durakTake">Беру</button>
+                <button id="bito-btn" class="btn btn-success hidden" data-i18n="durakBito">Бита</button>
             </div>
 
             <div id="player-message" class="player-message hidden"></div>
@@ -78,17 +78,17 @@
             <div class="hand-row" id="my-hand"></div>
             <section class="mobile-table-panel">
                 <div class="mobile-panel-header">
-                    <h3>На столі</h3>
+                    <h3 data-i18n="durakOnTable">На столі</h3>
                     <span class="badge" id="mobile-deck-count">Колода: 36</span>
                 </div>
                 <div class="mobile-turn-banner" id="mobile-turn-banner">Очікування початку гри...</div>
                 <div class="mobile-players-strip" id="mobile-players-strip"></div>
                 <div class="pairs-row mobile-pairs-row" id="mobile-table-cards"></div>
             </section>
-
         </div>
     </div>
 
+    <script src="lang.js?v=1"></script>
     <script src="durak.js?v=4"></script>
 </body>
 </html>

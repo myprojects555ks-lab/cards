@@ -8,23 +8,23 @@
 </head>
 <body>
     <header class="g-top">
-        <a href="index.html" class="btn btn-secondary">← В меню</a>
-        <h1>2048</h1>
-        <button id="new-game-btn" class="btn">Нова гра</button>
+        <a href="index.html" class="btn btn-secondary" data-i18n="backToMenu">← В меню</a>
+        <h1 data-i18n="g2048Title">2048</h1>
+        <button id="new-game-btn" class="btn" data-i18n="newGame">Нова гра</button>
     </header>
 
     <div class="scores-row">
         <div class="score-box">
-            <span>Рахунок</span>
+            <span data-i18n="score">Рахунок</span>
             <strong id="score">0</strong>
         </div>
         <div class="score-box">
-            <span>Рекорд</span>
+            <span data-i18n="best">Рекорд</span>
             <strong id="best-score">0</strong>
         </div>
     </div>
 
-    <p class="hint-text">Керуй стрілками на клавіатурі або свайпами на телефоні</p>
+    <p class="hint-text" data-i18n="g2048Hint">Керуй стрілками на клавіатурі або свайпами на телефоні</p>
 
     <div id="status-banner" class="status-banner hidden"></div>
 
@@ -32,6 +32,7 @@
         <div id="grid" class="grid"></div>
     </main>
 
+    <script src="lang.js?v=1"></script>
     <script src="game2048.js?v=1"></script>
 </body>
 </html>
