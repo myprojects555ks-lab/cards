@@ -184,10 +184,14 @@ function revealCell(r, c) {
             stopTimer();
             revealAllMines();
             banner.className = "status-banner lose";
-            banner.textContent = "💥 Game Over! Ти відкрила 3 міни. Спробуй ще раз.";
+            banner.textContent = typeof t === "function"
+                ? t("msGameOver")
+                : "💥 Game Over! Відкрито 3 міни. Спробуйте ще раз.";
         } else {
             banner.className = "status-banner lose";
-            banner.textContent = `💥 Ой, міна! Залишилось життів: ${lives}`;
+            banner.textContent = typeof t === "function"
+                ? `${t("msMineHit")} ${lives}`
+                : `💥 Ой, міна! Залишилось життів: ${lives}`;
         }
         return;
     }
@@ -240,7 +244,9 @@ function checkWin() {
         stopTimer();
         const banner = document.getElementById("status-banner");
         banner.className = "status-banner";
-        banner.textContent = `🎉 Перемога! Поле очищено за ${formatTime(seconds)}!`;
+                banner.textContent = typeof t === "function"
+            ? `${t("msWin")} ${formatTime(seconds)}!`
+            : `🎉 Перемога! Поле очищено за ${formatTime(seconds)}!`;
     }
 }
 
