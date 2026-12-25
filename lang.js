@@ -36,16 +36,25 @@ const TRANSLATIONS = {
         hanoiMin: "Мінімум",
         hanoiHint: "Перенеси всю вежу на правий стержень. Більший диск не можна класти на менший.",
         msMines: "Міни",
+        msLives: "Життя",
         msDig: "⛏️ Копати",
         msFlag: "🚩 Прапорець",
         msHint: "На ПК: лівий клік — відкрити, правий — прапорець. На телефоні користуйся перемикачем режиму.",
+        msMineHit: "💥 Ой, міна! Залишилось життів:",
+        msGameOver: "💥 Game Over! Ти відкрила 3 міни. Спробуй ще раз.",
+        msWin: "🎉 Перемога! Поле очищено за",
         durakStart: "Почати гру",
         durakReset: "Оновити / Нова кімната",
         durakJoinTitle: "Вхід у Дурень",
         durakJoinBtn: "Увійти",
         durakTake: "Беру",
         durakBito: "Бита",
-        durakOnTable: "На столі"
+        durakOnTable: "На столі",
+        durakRoom: "Кімната:",
+        durakWaiting: "Очікування гравців (2–6). Скануй QR-код телефоном!",
+        durakCardsWord: "карт",
+        durakNamePlaceholder: "Твоє ім'я",
+        durakDeckLabel: "Колода:"
     },
     ru: {
         menuTitle: "Карточный клуб",
@@ -81,16 +90,25 @@ const TRANSLATIONS = {
         hanoiMin: "Минимум",
         hanoiHint: "Перенеси всю башню на правый стержень. Больший диск нельзя класть на меньший.",
         msMines: "Мины",
+        msLives: "Жизни",
         msDig: "⛏️ Копать",
         msFlag: "🚩 Флажок",
         msHint: "На ПК: левый клик — открыть, правый — флажок. На телефоне используй переключатель режима.",
+        msMineHit: "💥 Ой, мина! Осталось жизней:",
+        msGameOver: "💥 Game Over! Ты открыла 3 мины. Попробуй ещё раз.",
+        msWin: "🎉 Победа! Поле очищено за",
         durakStart: "Начать игру",
         durakReset: "Обновить / Новая комната",
         durakJoinTitle: "Вход в Дурак",
         durakJoinBtn: "Войти",
         durakTake: "Беру",
         durakBito: "Бита",
-        durakOnTable: "На столе"
+        durakOnTable: "На столе",
+        durakRoom: "Комната:",
+        durakWaiting: "Ожидание игроков (2–6). Сканируй QR-код телефоном!",
+        durakCardsWord: "карт",
+        durakNamePlaceholder: "Твоё имя",
+        durakDeckLabel: "Колода:"
     },
     en: {
         menuTitle: "Card Club",
@@ -126,16 +144,25 @@ const TRANSLATIONS = {
         hanoiMin: "Minimum",
         hanoiHint: "Move the entire tower to the right rod. Larger disks cannot be placed on smaller ones.",
         msMines: "Mines",
+        msLives: "Lives",
         msDig: "⛏️ Dig",
         msFlag: "🚩 Flag",
         msHint: "PC: left click to open, right click to flag. Mobile: use the mode toggle button.",
+        msMineHit: "💥 Oops, a mine! Lives left:",
+        msGameOver: "💥 Game Over! You hit 3 mines. Try again.",
+        msWin: "🎉 Victory! Board cleared in",
         durakStart: "Start Game",
         durakReset: "Reset / New Room",
         durakJoinTitle: "Join Durak",
         durakJoinBtn: "Join",
         durakTake: "Take",
         durakBito: "Pass / Done",
-        durakOnTable: "On the table"
+        durakOnTable: "On the table",
+        durakRoom: "Room:",
+        durakWaiting: "Waiting for players (2–6). Scan the QR code with your phone!",
+        durakCardsWord: "cards",
+        durakNamePlaceholder: "Your name",
+        durakDeckLabel: "Deck:"
     }
 };
 
@@ -150,6 +177,10 @@ function applyTranslations() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.dataset.i18n;
         el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        el.placeholder = t(key);
     });
     document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
