@@ -61,7 +61,25 @@ const TRANSLATIONS = {
         hanoiWin: "🎉 Вітаємо! Вежу перенесено за {moves} ходів (мінімум: {min}).",
         g2048Win: "🎉 Вітаємо! Зібрано 2048! Можна продовжити гру далі.",
         g2048Over: "Ходів більше немає! Спробуйте «Нова гра».",
-        solWin: "🎉 Вітаємо! Пасьянс складено!"
+        solWin: "🎉 Вітаємо! Пасьянс складено!",
+              
+        bsTitle: "Морський бій",
+        bsDesc: "2 гравці • гра через QR-код на телефонах",
+        bsWaitPlayers: "Очікування гравців",
+        bsWaitReady: "Розстановка кораблів",
+        bsTurn: "Хід",
+        bsReady: "Готово",
+        bsPlacing: "Розставляє кораблі...",
+        bsWinner: "Переможець",
+        bsRoomFull: "Кімната заповнена (2/2)!",
+        bsRotateH: "Горизонтально",
+        bsRotateV: "Вертикально",
+        bsWaitOpponent: "Очікуємо готовність суперника...",
+        bsYourTurn: "Твій хід",
+        bsEnemyTurn: "Хід суперника",
+        bsMyField: "Моє поле",
+        bsWinMsg: "🎉 Перемога! Усі кораблі суперника потоплено!",
+        bsLoseMsg: "💥 Поразка! Увесь флот потоплено."
 
     },
     ru: {
@@ -122,7 +140,25 @@ const TRANSLATIONS = {
         hanoiWin: "🎉 Поздравляем! Башня перенесена за {moves} ходов (минимум: {min}).",
         g2048Win: "🎉 Поздравляем! Собрано 2048! Можно продолжить игру дальше.",
         g2048Over: "Ходов больше нет! Попробуйте «Новая игра».",
-        solWin: "🎉 Поздравляем! Пасьянс сложен!"
+        solWin: "🎉 Поздравляем! Пасьянс сложен!",
+
+        bsTitle: "Морской бой",
+        bsDesc: "2 игрока • игра через QR-код на телефонах",
+        bsWaitPlayers: "Ожидание игроков",
+        bsWaitReady: "Расстановка кораблей",
+        bsTurn: "Ход",
+        bsReady: "Готово",
+        bsPlacing: "Расставляет корабли...",
+        bsWinner: "Победитель",
+        bsRoomFull: "Комната заполнена (2/2)!",
+        bsRotateH: "Горизонтально",
+        bsRotateV: "Вертикально",
+        bsWaitOpponent: "Ожидаем готовность соперника...",
+        bsYourTurn: "Твой ход",
+        bsEnemyTurn: "Ход соперника",
+        bsMyField: "Моё поле",
+        bsWinMsg: "🎉 Победа! Все корабли соперника потоплены!",
+        bsLoseMsg: "💥 Поражение! Весь флот потоплен."
     },
     en: {
         menuTitle: "Card Club",
@@ -184,6 +220,24 @@ const TRANSLATIONS = {
         g2048Win: "🎉 Congratulations! You reached 2048! You can keep playing.",
         g2048Over: "No more moves! Try New Game.",
         solWin: "🎉 Congratulations! Solitaire solved!",
+
+        bsTitle: "Battleship",
+        bsDesc: "2 players • play via QR code on phones",
+        bsWaitPlayers: "Waiting for players",
+        bsWaitReady: "Placing ships",
+        bsTurn: "Turn",
+        bsReady: "Ready",
+        bsPlacing: "Placing ships...",
+        bsWinner: "Winner",
+        bsRoomFull: "Room is full (2/2)!",
+        bsRotateH: "Horizontal",
+        bsRotateV: "Vertical",
+        bsWaitOpponent: "Waiting for opponent...",
+        bsYourTurn: "Your turn",
+        bsEnemyTurn: "Opponent's turn",
+        bsMyField: "My field",
+        bsWinMsg: "🎉 Victory! All enemy ships sunk!",
+        bsLoseMsg: "💥 Defeat! Your fleet was sunk."
 
     }
 };
